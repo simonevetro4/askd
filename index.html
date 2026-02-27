@@ -7,7 +7,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Source+Sans+Pro:wght@400;600&display=swap" rel="stylesheet">
     
     <style>
-       
         :root { --accento: #e74c3c; --sfondo: #f4f4f4; }
         body { font-family: 'Source Sans Pro', sans-serif; background: var(--sfondo); margin: 0; }
         
@@ -16,14 +15,12 @@
 
         .container { max-width: 1100px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 300px; gap: 40px; }
 
-       
         .card { background: white; display: flex; margin-bottom: 25px; border-radius: 5px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.05); transition: 0.3s; cursor: pointer; }
         .card:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
         .card img { width: 250px; height: 180px; object-fit: cover; }
         .card-info { padding: 20px; }
         .card-info h2 { font-family: 'Lora', serif; margin: 10px 0; font-size: 1.4rem; }
 
-      
         #article-view { background: white; padding: 40px; border-radius: 8px; display: none; }
         .btn-back { background: #000; color: white; border: none; padding: 10px 20px; cursor: pointer; margin-bottom: 20px; border-radius: 4px; }
         .full-article img { width: 100%; max-height: 500px; object-fit: cover; border-radius: 8px; }
@@ -34,272 +31,158 @@
 
         @media (max-width: 850px) { .container { grid-template-columns: 1fr; } .card { flex-direction: column; } .card img { width: 100%; } }
       
-.category-list {
-    list-style: none;
-    padding: 0;
-}
+        .category-list { list-style: none; padding: 0; }
+        .category-item { padding: 10px; border-bottom: 1px solid #ddd; cursor: pointer; transition: 0.2s; font-weight: 600; display: flex; justify-content: space-between; }
+        .category-item:hover { background-color: var(--accento); color: white; padding-left: 15px; }
+        .category-item span { background: #eee; color: #666; padding: 2px 8px; border-radius: 10px; font-size: 0.8rem; }
+        .category-item:hover span { background: white; color: var(--accento); }
 
-.category-item {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-    cursor: pointer;
-    transition: 0.2s;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-}
+        .category-label { display: inline-block; color: var(--accento); text-transform: uppercase; font-weight: bold; font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 5px; }
 
-.category-item:hover {
-    background-color: var(--accento);
-    color: white;
-    padding-left: 15px; 
-}
-
-.category-item span {
-    background: #eee;
-    color: #666;
-    padding: 2px 8px;
-    border-radius: 10px;
-    font-size: 0.8rem;
-}
-
-.category-item:hover span {
-    background: white;
-    color: var(--accento);
-
-.filter-section {
-    margin-bottom: 30px;
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-}
-
-#searchBar {
-    width: 100%;
-    padding: 12px;
-    border: 2px solid #ddd;
-    border-radius: 5px;
-    font-size: 1rem;
-    outline: none;
-    transition: 0.3s;
-}
-
-#searchBar:focus { border-color: var(--accento); }
-
-.type-filters { display: flex; gap: 10px; flex-wrap: wrap; }
-
-.filter-btn {
-    background: white;
-    border: 1px solid #ddd;
-    padding: 8px 15px;
-    border-radius: 20px;
-    cursor: pointer;
-    font-weight: 600;
-    transition: 0.2s;
-}
-
-.filter-btn:hover { background: #eee; }
-
-/* Stile per la categoria sopra il titolo nell'articolo */
-.category-label {
-    display: inline-block;
-    color: var(--accento);
-    text-transform: uppercase;
-    font-weight: bold;
-    font-size: 0.85rem;
-    letter-spacing: 1px;
-    margin-bottom: 5px;
-}
-}
+        .search-wrapper { display: flex; max-width: 700px; margin: 30px auto; background: white; border-radius: 50px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 2px solid transparent; transition: 0.3s; overflow: hidden; }
+        .search-wrapper:focus-within { border-color: var(--accento); box-shadow: 0 8px 25px rgba(231, 76, 60, 0.2); }
+        .search-wrapper select { border: none; background: #f8f9fa; padding: 15px 20px; font-size: 1rem; font-weight: bold; color: #333; cursor: pointer; outline: none; border-right: 1px solid #ddd; }
+        .search-wrapper input { flex-grow: 1; border: none; padding: 15px 20px; font-size: 1.1rem; outline: none; }
+        .search-wrapper .search-btn { background: var(--accento); color: white; border: none; padding: 0 25px; font-size: 1.2rem; cursor: pointer; transition: background 0.2s; }
+        .search-wrapper .search-btn:hover { background: #c0392b; }
     </style>
 </head>
 <body>
-
+    
     <header onclick="tornaHome()">
         <h1>DIARIO DI RECENSIONI</h1>
         <p>Il mio spazio critico personale</p>
     </header>
+    
+    <div class="search-wrapper">
+        <select id="tipoFiltro" onchange="applicaFiltri()">
+            <option value="Tutti">Tutte le categorie</option>
+            <option value="Gioco">Giochi</option>
+            <option value="Film">Film</option>
+            <option value="Libro">Libri</option>
+        </select>
+        
+        <input type="text" id="searchBar" placeholder="Cerca una recensione..." onkeyup="applicaFiltri()">
+        
+        <button class="search-btn" onclick="applicaFiltri()">🔍</button>
+    </div>
 
     <div class="container">
         <main id="home-view">
-            <div id="lista-recensioni">
-                </div>
+            <div id="lista-recensioni"></div>
         </main>
-
+            
         <main id="article-view">
             <button class="btn-back" onclick="tornaHome()">← Torna alla Home</button>
             <div id="contenuto-articolo" class="full-article"></div>
         </main>
-
-<aside id="sidebar">
-    <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
-        <h3>Archivio Rubriche</h3>
-        <ul class="category-list">
-            <li class="category-item" onclick="filtraCategoria('Tutte')">Tutte le recensioni</li>
-            <li class="category-item" onclick="filtraCategoria('Retrocensione')">Retrocensioni</li>
-            <li class="category-item" onclick="filtraCategoria('Recensione')">Ultime Uscite</li>
-        </ul>
-        <hr>
-        <h3>Chi sono</h3>
-        <p>Benvenuto nel mio diario digitale. Qui trovi opinioni sincere su videogiochi di ogni epoca.</p>
+            
+        <aside id="sidebar">
+            <div style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+                <h3>Archivio Rubriche</h3>
+                <ul class="category-list">
+                    <li class="category-item" onclick="filtraCategoria('Tutte')">Tutte le recensioni</li>
+                    <li class="category-item" onclick="filtraCategoria('Retrocensione')">Retrocensioni</li>
+                    <li class="category-item" onclick="filtraCategoria('Recensione')">Ultime Uscite</li>
+                </ul>
+                <hr>
+                <h3>Chi sono</h3>
+                <p>Benvenuto nel mio diario digitale. Qui trovi opinioni sincere su videogiochi di ogni epoca.</p>
+            </div>
+        </aside>
     </div>
-</aside>
-    </div>
-
-    <div class="filter-section">
-    <input type="text" id="searchBar" placeholder="Cerca un titolo..." onkeyup="cercaRecensione()">
-    
-    <div class="type-filters">
-        <button class="filter-btn" onclick="filtraTipo('Tutti')">Tutti</button>
-        <button class="filter-btn" onclick="filtraTipo('Gioco')">Giochi</button>
-        <button class="filter-btn" onclick="filtraTipo('Film')">Film</button>
-        <button class="filter-btn" onclick="filtraTipo('Libro')">Libri</button>
-    </div>
-</div>
 
     <script>
-      
         const archivioRecensioni = [
             {
                 id: 0,
-                titolo: "Super Mario World: Perfezione 16-bit",
+                titolo: "God of War II: L'Epopea che non accenna a sbiadire",
                 tipo: "Gioco",
                 categoria: "Retrocensione",
-                voto: "⭐⭐⭐⭐⭐",
-                immagine: "https://images.unsplash.com/photo-1605898835373-02344add5896?auto=format&fit=crop&w=800&q=80",
-                riassunto: "Analizziamo il platform che ha definito un'era e perché è ancora imbattibile.",
-                testoCompleto: "Super Mario World non è solo un gioco, è un capolavoro di design...\n\nIl level design è magistrale, ogni segreto è posizionato con cura estrema. La palette cromatica del Super Nintendo esplode in ogni livello.\n\nVoto finale: Un classico imprescindibile."
-            },
-            {
-                id: 1,
-                titolo: "Elden Ring: L'Open World Definitivo?",
-                tipo: "Gioco",
-                categoria: "Recensione",
                 voto: "⭐⭐⭐⭐☆",
-                immagine: "https://images.unsplash.com/photo-1612287230202-1ff1d85d1bdf?auto=format&fit=crop&w=800&q=80",
-                riassunto: "From Software porta la formula dei Souls in un mondo aperto vasto e terrificante.",
-                testoCompleto: "L'Interregno è un luogo crudele ma meraviglioso...\n\nEsplorare Elden Ring significa perdersi continuamente in nuovi segreti. Il sistema di combattimento rimane solido e impegnativo come da tradizione.\n\nVoto finale: Un'esperienza che ogni giocatore dovrebbe provare."
-            },
-          {
-          id: 2,
-          titolo: "God of War II: L'Epopea che non accenna a sbiadire",
-          tipo: "Gioco",
-          categoria: "Retrocensione",
-          voto: "⭐⭐⭐⭐☆",
-          immagine: "GOW2.jpg", 
-          riassunto: "A quasi vent'anni dall'uscita, il viaggio di Kratos contro il Destino rimane un pezzo di storia che urla ancora a pieni polmoni.",
-          testoCompleto: "Rigiocare God of War II oggi è un’esperienza che scuote. Nonostante l’industria si sia spostata verso mondi aperti e narrazioni sussurrate, l’avventura di Kratos contro il Destino stesso rimane un pezzo di storia del gaming.\n\n**Un’epopea che non accenna a sbiadire**\nLa trama è ancora il punto forte. La scalata al Monte Olimpo e il tradimento di Zeus hanno una carica epica che pochi titoli moderni riescono a replicare con la stessa ferocia. Kratos non è un eroe, è una forza della natura.\n\n**Enigmi e Sangue: Il bilanciamento perfetto**\nHo trovato gli indovinelli ancora sorprendentemente freschi. Non sono rompicapi da mal di testa, ma sono ingegnosi e ben inseriti nel contesto. Spezzano il ritmo nel modo giusto tra un massacro e l’altro.\n\n**I segni del tempo: Camera e Ripetitività**\nCerto, non è tutto oro quello che luccica. Il limite più evidente è la telecamera fissa: in alcuni passaggi è davvero ostica. Inoltre, emerge una certa ripetitività nella struttura 'stanza-nemici-corridoio'.\n\n**Il Verdetto**\nGod of War II resta un capolavoro di design, un 'action puro' che ogni videogiocatore dovrebbe rigiocare almeno una volta. Nonostante qualche ruga tecnica, il carisma di Kratos lo rende ancora godibilissimo."
-          },
+                immagine: "GOW2.jpg", 
+                riassunto: "A quasi vent'anni dall'uscita, il viaggio di Kratos contro il Destino rimane un pezzo di storia che urla ancora a pieni polmoni.",
+                testoCompleto: "Rigiocare God of War II oggi è un’esperienza che scuote. Nonostante l’industria si sia spostata verso mondi aperti e narrazioni sussurrate, l’avventura di Kratos contro il Destino stesso rimane un pezzo di storia del gaming.\n\n**Un’epopea che non accenna a sbiadire**\nLa trama è ancora il punto forte. La scalata al Monte Olimpo e il tradimento di Zeus hanno una carica epica che pochi titoli moderni riescono a replicare con la stessa ferocia. Kratos non è un eroe, è una forza della natura.\n\n**Enigmi e Sangue: Il bilanciamento perfetto**\nHo trovato gli indovinelli ancora sorprendentemente freschi. Non sono rompicapi da mal di testa, ma sono ingegnosi e ben inseriti nel contesto. Spezzano il ritmo nel modo giusto tra un massacro e l’altro.\n\n**I segni del tempo: Camera e Ripetitività**\nCerto, non è tutto oro quello che luccica. Il limite più evidente è la telecamera fissa: in alcuni passaggi è davvero ostica. Inoltre, emerge una certa ripetitività nella struttura 'stanza-nemici-corridoio'.\n\n**Il Verdetto**\nGod of War II resta un capolavoro di design, un 'action puro' che ogni videogiocatore dovrebbe rigiocare almeno una volta. Nonostante qualche ruga tecnica, il carisma di Kratos lo rende ancora godibilissimo."
+            }
         ];
 
-      
-        function renderizzaHome() {
+        function renderizzaHome(listaDaMostrare = archivioRecensioni) {
             const contenitore = document.getElementById('lista-recensioni');
             contenitore.innerHTML = ''; 
-
-            archivioRecensioni.forEach(rec => {
+            
+            if (listaDaMostrare.length === 0) {
+                contenitore.innerHTML = '<p>Nessuna recensione trovata.</p>';
+                return;
+            }
+            
+            listaDaMostrare.forEach(rec => {
                 const cardHTML = `
-                    <article class="card" onclick="apriRecensione(${rec.id})">
-                        <img src="${rec.immagine}" alt="${rec.titolo}">
-                        <div class="card-info">
-                            <small style="color:var(--accento); font-weight:bold">${rec.categoria}</small>
-                            <h2>${rec.titolo}</h2>
-                            <p>${rec.riassunto}</p>
-                            <div class="rating">${rec.voto}</div>
-                        </div>
-                    </article>
+                <article class="card" onclick="apriRecensione(${rec.id})">
+                    <img src="${rec.immagine}" alt="${rec.titolo}">
+                    <div class="card-info">
+                        <small style="color:var(--accento); font-weight:bold">${rec.categoria}</small>
+                        <h2>${rec.titolo}</h2>
+                        <p>${rec.riassunto}</p>
+                        <div class="rating">${rec.voto}</div>
+                    </div>
+                </article>
                 `;
                 contenitore.innerHTML += cardHTML;
             });
         }
 
-      
-     // Funzione Cerca: si attiva mentre scrivi
-function cercaRecensione() {
-    const query = document.getElementById('searchBar').value.toLowerCase();
-    const filtrati = archivioRecensioni.filter(r => 
-        r.titolo.toLowerCase().includes(query)
-    );
-    renderizzaHome(filtrati);
-}
+        function applicaFiltri() {
+            tornaHome();
+            const testoCercato = document.getElementById('searchBar').value.toLowerCase();
+            const tipoSelezionato = document.getElementById('tipoFiltro').value;
 
-// Funzione Filtra per Tipo (Gioco/Film/Libro)
-function filtraTipo(tipoScelto) {
-    if (tipoScelto === 'Tutti') {
-        renderizzaHome(archivioRecensioni);
-    } else {
-        const filtrati = archivioRecensioni.filter(r => r.tipo === tipoScelto);
-        renderizzaHome(filtrati);
-    }
-}
+            const filtrati = archivioRecensioni.filter(rec => {
+                const passaTesto = rec.titolo.toLowerCase().includes(testoCercato);
+                const passaTipo = (tipoSelezionato === 'Tutti') || (rec.tipo === tipoSelezionato);
+                return passaTesto && passaTipo;
+            });
 
-// AGGIORNAMENTO: Mostra la categoria sopra il titolo
-function apriRecensione(id) {
-    const rec = archivioRecensioni.find(r => r.id === id);
-    
-    document.getElementById('home-view').style.display = 'none';
-    document.getElementById('sidebar').style.display = 'none';
-    document.getElementById('article-view').style.display = 'block';
+            renderizzaHome(filtrati);
+        }
 
-    document.getElementById('contenuto-articolo').innerHTML = `
-        <span class="category-label">${rec.categoria}</span>
-        <h1>${rec.titolo}</h1>
-        <div class="rating">${rec.voto}</div>
-        <img src="${rec.immagine}" alt="${rec.titolo}">
-        <div class="content">${rec.testoCompleto}</div>
-    `;
-    window.scrollTo(0,0);
-}
+        function filtraCategoria(categoriaScelta) {
+            tornaHome();
+            document.getElementById('searchBar').value = '';
+            document.getElementById('tipoFiltro').value = 'Tutti';
 
-       
+            if (categoriaScelta === 'Tutte') {
+                renderizzaHome(archivioRecensioni);
+            } else {
+                const filtrati = archivioRecensioni.filter(r => r.categoria === categoriaScelta);
+                renderizzaHome(filtrati);
+            }
+        }
+
+        function apriRecensione(id) {
+            const rec = archivioRecensioni.find(r => r.id === id);
+            
+            document.getElementById('home-view').style.display = 'none';
+            document.getElementById('sidebar').style.display = 'none';
+            document.querySelector('.search-wrapper').style.display = 'none';
+            document.getElementById('article-view').style.display = 'block';
+            
+            document.getElementById('contenuto-articolo').innerHTML = `
+            <span class="category-label">${rec.categoria}</span>
+            <h1>${rec.titolo}</h1>
+            <div class="rating">${rec.voto}</div>
+            <img src="${rec.immagine}" alt="${rec.titolo}">
+            <div class="content">${rec.testoCompleto}</div>
+            `;
+            window.scrollTo(0,0);
+        }
+
         function tornaHome() {
             document.getElementById('home-view').style.display = 'block';
             document.getElementById('sidebar').style.display = 'block';
+            document.querySelector('.search-wrapper').style.display = 'flex';
             document.getElementById('article-view').style.display = 'none';
         }
 
-   
-function renderizzaHome(listaDaMostrare = archivioRecensioni) {
-    const contenitore = document.getElementById('lista-recensioni');
-    contenitore.innerHTML = ''; 
-
-  
-    if (listaDaMostrare.length === 0) {
-        contenitore.innerHTML = '<p>Nessuna recensione trovata in questa categoria.</p>';
-        return;
-    }
-
-    listaDaMostrare.forEach(rec => {
-        const cardHTML = `
-            <article class="card" onclick="apriRecensione(${rec.id})">
-                <img src="${rec.immagine}" alt="${rec.titolo}">
-                <div class="card-info">
-                    <small style="color:var(--accento); font-weight:bold">${rec.category}</small>
-                    <h2>${rec.titolo}</h2>
-                    <p>${rec.riassunto}</p>
-                    <div class="rating">${rec.voto}</div>
-                </div>
-            </article>
-        `;
-        contenitore.innerHTML += cardHTML;
-    });
-}
-
-
-function filtraCategoria(categoriaScelta) {
-    
-    tornaHome();
-
-    if (categoriaScelta === 'Tutte') {
-        renderizzaHome(archivioRecensioni);
-    } else {
-        
-        const filtrati = archivioRecensioni.filter(r => r.categoria === categoriaScelta);
-        renderizzaHome(filtrati);
-    }
-}
-
-        
         renderizzaHome();
     </script>
 </body>
